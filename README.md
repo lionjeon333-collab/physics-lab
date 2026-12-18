@@ -1,5 +1,6 @@
 # Physics Lab — 실시간 60 FPS 공학 물리 시뮬레이션 웹 앱
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=fff)](https://physics-lab-mu-henna.vercel.app/)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=000)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=fff)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=fff)
@@ -7,8 +8,7 @@
 
 > **유체역학 · 동역학 · 편미분방정식(PDE)** 의 핵심 지배방정식을 브라우저에서 **60 FPS**로 실시간 해석·시각화하고, 마우스와 SI 단위 파라미터로 직접 실험할 수 있는 인터랙티브 공학 워크벤치입니다.
 
-<!-- 배포 후 아래 링크 주석을 해제하고 실제 URL을 입력하세요 -->
-<!-- 🔗 **Live Demo**: https://your-deployment-url.vercel.app -->
+🔗 **Live Demo**: https://physics-lab-mu-henna.vercel.app/
 
 ---
 
