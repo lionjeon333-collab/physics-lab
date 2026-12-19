@@ -4,6 +4,7 @@ import { UserGuide } from './components/guide/UserGuide';
 import { FluidSimulator } from './simulators/fluid/FluidSimulator';
 import { DynamicsSimulator } from './simulators/dynamics/DynamicsSimulator';
 import { PdeSimulator } from './simulators/pde/PdeSimulator';
+import { ThermoSimulator } from './simulators/thermo/ThermoSimulator';
 import type { SimulatorTabId } from './types/simulation';
 
 export default function App() {
@@ -46,6 +47,11 @@ export default function App() {
         />
       ) : activeTab === 'pde' ? (
         <PdeSimulator
+          onFpsUpdate={handleFpsUpdate}
+          onStatusChange={handleStatusChange}
+        />
+      ) : activeTab === 'thermo' ? (
+        <ThermoSimulator
           onFpsUpdate={handleFpsUpdate}
           onStatusChange={handleStatusChange}
         />

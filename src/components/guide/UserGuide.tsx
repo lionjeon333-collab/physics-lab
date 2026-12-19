@@ -3,6 +3,7 @@ import {
   Atom,
   BookOpen,
   Compass,
+  Flame,
   Gauge,
   MousePointerClick,
   RefreshCw,
@@ -22,7 +23,7 @@ interface PhaseGuideCard {
   phaseLabel: string;
   title: string;
   subjectTag: string;
-  accent: 'cyan' | 'rose' | 'amber';
+  accent: 'cyan' | 'rose' | 'amber' | 'emerald';
   icon: typeof Wind;
   goal: string;
   whatYouLearn: string[];
@@ -101,6 +102,29 @@ const PHASE_GUIDES: PhaseGuideCard[] = [
     numericalNote:
       'Explicit FTCS(열전도) 및 2차 중심차분 Leapfrog(파동) 적용 · 열전도 r ≤ 0.24, 파동 CFL ≤ 0.68 범위로 Δt를 자동 클램핑해 수치 발산을 원천 차단합니다.',
   },
+  {
+    id: 'thermo',
+    phaseLabel: 'PHASE 4',
+    title: '열역학 2 사이클 설계기 & 엑서지 분석',
+    subjectTag: '열역학 2 · H₂O / R-134a / Air 물성표',
+    accent: 'emerald',
+    icon: Flame,
+    goal: '랭킨(재열), 브레이턴(재생), 증기압축 냉동·열펌프 사이클의 설계 변수가 T-s / P-h 선도, 열효율(COP), 그리고 각 기기별 제2법칙 엑서지(Exergy) 파괴량에 미치는 영향을 직관적으로 파악하는 것이 목표입니다.',
+    whatYouLearn: [
+      'T-s 및 P-h(로그 압력) 선도 위에서 실제 비가역 팽창/압축(Δs > 0)과 이상 등엔트로피 기준선(점선) 비교',
+      '랭킨 재열(Reheat)을 통한 터빈 출구 건도(x ≥ 88%) 확보 및 브레이턴 재생기(Regenerator)의 열회수 한계(T₄ > T₂) 이해',
+      '구이-스토돌라 정리(X_dest = T₀·s_gen)로 보일러·연소실·팽창밸브 등 어느 기기에서 가장 큰 비가역 손실이 발생하는지 정량 파악',
+    ],
+    howToUse: [
+      '우측 상단에서 "랭킨", "브레이턴", "냉동/HP" 사이클을 전환하고, 좌측 캔버스 상단 버튼으로 T-s 선도와 P-h 선도를 자유롭게 바꿉니다.',
+      '선도 위의 상태점 번호(1, 2, 3, 4…)나 하단 상태점 물성표 행에 마우스를 올리면 압력·온도·엔탈피·엔트로피·건도가 강조 표시됩니다.',
+      '압력비, 보일러 압력, 등엔트로피 효율, 재열/재생/과냉각 슬라이더를 조절하며 열효율·COP와 하단 엑서지 파괴량 막대 변화를 실시간 비교합니다.',
+    ],
+    recommendedExperiment:
+      '랭킨 사이클 "습증기 침식 비교 (재열 OFF)" 프리셋에서 출구 건도 경고를 확인한 뒤, "재열 사이클(Reheat) 활성화" 체크박스를 켜 보세요. T-s 선도가 우측으로 이동하며 건도와 열효율이 동시에 개선되는 것을 확인할 수 있습니다.',
+    numericalNote:
+      'NIST/ASME 보정 증기표(H₂O) 및 R-134a 포화·과열 냉매표 보간, 공기 표준 이상기체 모델 적용 · 모든 사이클에서 제1법칙 에너지 평형 및 제2법칙 비음수 엑서지 파괴 조건을 검증했습니다.',
+  },
 ];
 
 export function UserGuide({ onOpenSimulator }: UserGuideProps) {
@@ -119,7 +143,7 @@ export function UserGuide({ onOpenSimulator }: UserGuideProps) {
                 공학 물리 시뮬레이션 워크벤치 가이드
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">
-                <strong className="text-cyan-300">Physics Lab</strong>은 유체역학, 동역학, 편미분방정식에서
+                <strong className="text-cyan-300">Physics Lab</strong>은 유체역학, 동역학, 편미분방정식, 열역학 2에서
                 배우는 지배방정식을 브라우저에서 60 FPS로 직접 조작·관찰할 수 있도록 만든 실시간 공학 실험실입니다.
                 아래에서 공통 조작법과 각 Phase별 학습 목표·추천 실험을 확인하고 원하는 시뮬레이터를 바로 열어보세요.
               </p>
@@ -203,14 +227,18 @@ export function UserGuide({ onOpenSimulator }: UserGuideProps) {
                   ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35'
                   : phase.accent === 'rose'
                     ? 'bg-rose-500/15 text-rose-300 border-rose-500/35'
-                    : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+                    : phase.accent === 'emerald'
+                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                      : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
 
               const buttonStyles =
                 phase.accent === 'cyan'
                   ? 'bg-cyan-500/15 text-cyan-200 border-cyan-500/40 hover:bg-cyan-500/25'
                   : phase.accent === 'rose'
                     ? 'bg-rose-500/15 text-rose-200 border-rose-500/40 hover:bg-rose-500/25'
-                    : 'bg-amber-500/15 text-amber-200 border-amber-500/40 hover:bg-amber-500/25';
+                    : phase.accent === 'emerald'
+                      ? 'bg-emerald-500/15 text-emerald-200 border-emerald-500/40 hover:bg-emerald-500/25'
+                      : 'bg-amber-500/15 text-amber-200 border-amber-500/40 hover:bg-amber-500/25';
 
               return (
                 <article
@@ -344,6 +372,12 @@ export function UserGuide({ onOpenSimulator }: UserGuideProps) {
                   <td className="py-2.5 pr-4 font-mono text-[11px]">2차 중심차분 + Mur ABC</td>
                   <td className="py-2.5 pr-4 font-mono text-[11px]">CFL = cΔt/Δx ≤ 0.707 (제한 0.68)</td>
                   <td className="py-2.5 font-mono text-[11px]">c [m/s], u [m], f [Hz], λ [cm]</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 font-semibold text-emerald-300">Phase 4 · 열역학 2</td>
+                  <td className="py-2.5 pr-4 font-mono text-[11px]">NIST 보정 증기·냉매표 + 엑서지</td>
+                  <td className="py-2.5 pr-4 font-mono text-[11px]">1법칙 평형 · X_dest = T₀s_gen ≥ 0</td>
+                  <td className="py-2.5 font-mono text-[11px]">MPa, kPa, °C/K, kJ/kg, kJ/kg·K</td>
                 </tr>
               </tbody>
             </table>

@@ -1,4 +1,4 @@
-export type SimulatorTabId = 'fluid' | 'dynamics' | 'pde' | 'guide';
+export type SimulatorTabId = 'fluid' | 'dynamics' | 'pde' | 'thermo' | 'guide';
 
 export interface SimulatorTabMeta {
   id: SimulatorTabId;
@@ -32,6 +32,14 @@ export const SIMULATOR_TABS: SimulatorTabMeta[] = [
     shortLabel: '2D PDE',
     subtitle: '열전도 · 파동 방정식 FDM',
     phase: 3,
+    ready: true,
+  },
+  {
+    id: 'thermo',
+    label: '열역학 사이클',
+    shortLabel: '열역학',
+    subtitle: '랭킨 · 브레이턴 · 냉동/열펌프 · 엑서지 분석',
+    phase: 4,
     ready: true,
   },
   {

@@ -1,4 +1,4 @@
-import { Activity, Atom, BookOpen, Lock, Waves, Wind } from 'lucide-react';
+import { Activity, Atom, BookOpen, Flame, Lock, Waves, Wind } from 'lucide-react';
 import { SIMULATOR_TABS, type SimulatorTabId } from '../../types/simulation';
 
 interface TopNavProps {
@@ -15,6 +15,7 @@ const TAB_ICONS: Record<SimulatorTabId, typeof Wind> = {
   fluid: Wind,
   dynamics: Atom,
   pde: Waves,
+  thermo: Flame,
   guide: BookOpen,
 };
 
@@ -35,7 +36,7 @@ export function TopNav({ activeTab, onSelectTab, fps, statusBadge }: TopNavProps
               Physics Lab
             </h1>
             <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-              Phase 1–3
+              Phase 1–4
             </span>
           </div>
           <p className="text-[11px] text-slate-400 hidden md:block">

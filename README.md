@@ -6,7 +6,7 @@
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=fff)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=fff)
 
-> **유체역학 · 동역학 · 편미분방정식(PDE)** 의 핵심 지배방정식을 브라우저에서 **60 FPS**로 실시간 해석·시각화하고, 마우스와 SI 단위 파라미터로 직접 실험할 수 있는 인터랙티브 공학 워크벤치입니다.
+> **유체역학 · 동역학 · 편미분방정식(PDE) · 열역학 2** 의 핵심 지배방정식을 브라우저에서 **60 FPS**로 실시간 해석·시각화하고, 마우스와 SI 단위 파라미터로 직접 실험할 수 있는 인터랙티브 공학 워크벤치입니다.
 
 🔗 **Live Demo**: https://physics-lab-mu-henna.vercel.app/
 
@@ -26,13 +26,14 @@
 
 ## 🔬 프로젝트 개요 및 구성
 
-하나의 다크 모드 공학 대시보드 안에 **3개의 수치해석 시뮬레이터**와 **전용 사용설명서 탭**을 통합했습니다. 모든 입력 슬라이더와 실시간 텔레메트리는 명확한 **SI 단위**(`m`, `kg`, `s`, `m/s`, `N/m`, `N·s/m`, `rad`, `J`, `°C`, `Hz`, 무차원 `Re`, `ζ`, `CFL`)로 표기됩니다.
+하나의 다크 모드 공학 대시보드 안에 **4개의 공학 시뮬레이터**와 **전용 사용설명서 탭**을 통합했습니다. 모든 입력 슬라이더와 실시간 텔레메트리는 명확한 **SI 단위**(`m`, `kg`, `s`, `m/s`, `N/m`, `N·s/m`, `rad`, `J`, `kPa`, `MPa`, `kJ/kg`, `°C`, `K`, `Hz`, 무차원 `Re`, `ζ`, `CFL`, `COP`)로 표기됩니다.
 
 | 탭 | 주제 | 수치해석 기법 | 핵심 기능 및 상호작용 |
 | :--- | :--- | :--- | :--- |
 | **Phase 1 · 2D 유동** | 카르만 와열 · 에어포일 유동 | **LBM (D2Q9 BGK)** | • 와도($\omega$, RdBu) / 속도 크기($\|\mathbf{u}\|$, Viridis) 컬러맵<br>• RK2 추적 입자 & 유선(Streamlines) 오버레이<br>• 원통 · 사각형 · NACA 0012 에어포일(받음각 $\alpha$) + 마우스 자유 브러시<br>• 이완시간 안정성 가드($\tau \ge 0.528$) & 국소 유속·와도 프로브 |
 | **Phase 2 · 동역학** | 이중 진자 · 감쇠 강제 진동자 | **4차 룬게-쿠타 (RK4)** | • 라그랑지안 이중 진자 + **쌍둥이 진자(`+0.01 rad`) 카오스 비교**<br>• 감쇠 강제 조화 진동자($m, k, c, F_0, \omega_d$) & 감쇠비($\zeta$) 영역 판별<br>• 캔버스에서 추($m_1, m_2$)·질량 블록 직접 드래그로 초기조건 설정<br>• 실시간 **위상공간**($\theta$ vs $\dot{\theta}$, $x$ vs $\dot{x}$) & **역학적 에너지**($T, V, E$) 차트 |
 | **Phase 3 · 2D PDE** | 2D 열전도 · 2D 파동 샌드박스 | **Explicit FTCS / 2차 중심차분 FDM** | • 열전도: 고온/저온 열원(디리클레) · 단열벽(노이만 무열유속) 브러시<br>• 파동: 이중 슬릿 간섭 · 단일 슬릿 회절 · 점 파원 펄스 · 흡수 경계(Sponge + Mur ABC)<br>• **실시간 CFL 안정성 모니터** 및 $\Delta t$ 자동 제한 가드 |
+| **Phase 4 · 열역학 2** | 랭킨 · 브레이턴 · 냉동/열펌프 | **NIST 보정 증기·냉매표 + 엑서지 해석** | • 인터랙티브 **`T-s` / `P-h` 선도** (실제 포화곡선 · 등엔트로피 비교선 · 유동 입자)<br>• 랭킨 재열(건도 침식 경고), 브레이턴 재생, R-134a 냉동/열펌프 과냉각<br>• 상태점 물성표(호버 연동) & 기기별 **엑서지 파괴량($X_{\mathrm{dest}} = T_0 s_{\mathrm{gen}}$)** 분석 |
 | **사용설명** | Phase별 학습 가이드 | — | • 각 Phase별 학습 목표, 핵심 관찰 포인트, 추천 실험 시나리오, 수치 안정성 요약표 및 원클릭 이동 |
 
 ---
@@ -65,6 +66,7 @@
 | **조화 진동자 RK4 해석해 비교** | 부족감쇠 자유진동 10초 (`m=1, k=16, c=1`) | 닫힌형 해석해 $x_{\mathrm{exact}}(t)$ 대비 최대 절대 오차 **`1.52 × 10⁻¹⁰ m`** | ✅ PASS |
 | **2D 열전도 CFL 자동 제한** | `α=1.5e-4 m²/s`, `Δt=50 ms` (안정 한계 20배 초과 입력) | `r = 0.2400 ≤ 0.25` (`Δt_eff = 2.50 ms`) 자동 클램핑, 발산 0건 | ✅ PASS |
 | **2D 파동 CFL 자동 제한** | `c=2.0 m/s`, `Δt=20 ms` (가드 없을 시 `CFL=4.0`) | `CFL = 0.6800 ≤ 0.7071` 자동 클램핑, 발산 0건 | ✅ PASS |
+| **열역학 2 1·2법칙 & 벤치마크** | 이상 브레이턴(`r_p=10`), 랭킨(10 MPa/500°C/10 kPa), R-134a 냉동 | 브레이턴 이론식 일치(`48.205%`), 랭킨 교과서 벤치마크 일치, 전 사이클 1법칙 에너지 평형 & $X_{\mathrm{dest}} \ge 0$ 통과 | ✅ PASS |
 
 ---
 
@@ -94,9 +96,10 @@ physics-lab/
 ├── scripts/
 │   ├── verify-lbm.ts                 # Phase 1 LBM 수치 안정성·와류 방출 검증
 │   ├── verify-dynamics.ts            # Phase 2 RK4 에너지 보존·해석해 오차 검증
-│   └── verify-pde.ts                 # Phase 3 열전도·파동 CFL 자동 제한 검증
+│   ├── verify-pde.ts                 # Phase 3 열전도·파동 CFL 자동 제한 검증
+│   └── verify-thermo.ts              # Phase 4 열역학 1·2법칙 및 교과서 벤치마크 검증
 └── src/
-    ├── App.tsx                       # 상단 4탭 전환 및 공통 레이아웃
+    ├── App.tsx                       # 상단 5탭 전환 및 공통 레이아웃
     ├── types/simulation.ts           # 시뮬레이터 탭·이론 아코디언 공통 타입
     ├── utils/format.ts               # 수치·SI 단위 포맷 및 클램핑 유틸
     ├── components/
@@ -106,7 +109,8 @@ physics-lab/
     └── simulators/
         ├── fluid/                    # Phase 1: LbmSolver, Obstacles, Colormaps, Tracers
         ├── dynamics/                 # Phase 2: DoublePendulum, Oscillator, RealtimeCharts
-        └── pde/                      # Phase 3: HeatSolver2D, WaveSolver2D, Colormaps
+        ├── pde/                      # Phase 3: HeatSolver2D, WaveSolver2D, Colormaps
+        └── thermo/                   # Phase 4: Steam/R-134a/Air Properties, CycleSolvers, T-s/P-h Diagrams
 ```
 
 ---
@@ -137,6 +141,7 @@ npm run verify:all
 npm run verify:lbm
 npm run verify:dynamics
 npm run verify:pde
+npm run verify:thermo
 ```
 
 ---
@@ -152,6 +157,6 @@ npm run verify:pde
 
 ## 🗺 향후 확장 계획
 
-- **Phase 4 (열역학 2)**: 랭킨(재열·재생) / 브레이턴 / 냉동 사이클 인터랙티브 `T-s` · `P-h` 선도 및 엑서지(Exergy) 효율 계산기
-- **정량 분석 도구**: 카르만 와열 후류 속도 FFT 기반 스트로할 수($St = fD/U$) 자동 측정 및 시뮬레이션 시계열 데이터 CSV 내보내기
-- **캡처 기능**: 현재 캔버스 및 그래프 고해상도 PNG 스냅샷 저장
+- **압축성 유동 확장**: 드 라발(de Laval) 초음속 노즐 1D 압축성 유동 및 수직 충격파(Normal Shock) 해석기
+- **제어공학 확장**: 역진자 / 2D 로켓 수직 착륙 PID·LQR 제어 실험실
+- **정량 분석 도구**: 카르만 와열 후류 속도 FFT 기반 스트로할 수($St = fD/U$) 자동 측정 및 시뮬레이션 데이터 CSV / PNG 내보내기

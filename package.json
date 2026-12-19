@@ -11,7 +11,8 @@
     "verify:lbm": "tsx scripts/verify-lbm.ts",
     "verify:dynamics": "tsx scripts/verify-dynamics.ts",
     "verify:pde": "tsx scripts/verify-pde.ts",
-    "verify:all": "tsx scripts/verify-lbm.ts && tsx scripts/verify-dynamics.ts && tsx scripts/verify-pde.ts"
+    "verify:thermo": "tsx scripts/verify-thermo.ts",
+    "verify:all": "tsx scripts/verify-lbm.ts && tsx scripts/verify-dynamics.ts && tsx scripts/verify-pde.ts && tsx scripts/verify-thermo.ts"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",
